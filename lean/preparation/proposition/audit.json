@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For q=0 positivity of the denominator entries is vacuous. The case p=q=0 has both Gamma products equal to 1 and every coefficient equal to zero, so it is harmless under either reading of the nonempty shifted numerator convention in Section 2.",
+      "clause": "positive_real_parameters",
+      "conclusion": "These are the dimension and positivity hypotheses for the second branch of Theorem 3.",
+      "definitions": "Fin p and Fin q index the entries and preserve their multiplicities.",
+      "dependencies": "Section 3, the positive parameters preceding Lemma 3 and the second paragraph of Theorem 3.",
+      "hypotheses": "The numerator dimension is at least the denominator dimension, and all entries are strictly positive.",
+      "nonvacuity": "The strict dimension case p=1, q=0 with numerator entry 1 is admissible.",
+      "quantifiers": "Every pair of natural dimensions and every real vector of the corresponding length.",
+      "scope_and_credit": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1 (21 November 2016). Section 3, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last comparison uses e₀(b)=1. For q=0 there is no comparison.",
+      "clause": "symmetric_ratio_chain",
+      "conclusion": "The successive comparisons give exactly equation (12), ordered from the top degrees toward e_(p−q)(a).",
+      "definitions": "kkEsymm applies the elementary symmetric function to the multiset of vector entries, with e₀=1.",
+      "dependencies": "kkCond12, Mathlib Multiset.esymm, Lemma 3 and equation (12).",
+      "hypotheses": "Since j<q≤p, each indexed degree lies in the permitted range. The elementary symmetric functions in the denominators are strictly positive.",
+      "nonvacuity": "With p=q=1 and a=(1), b=(2), the unique comparison is 1/2≤1. The companion condition (13) in the same vector order would require 2≤1.",
+      "quantifiers": "Each adjacent comparison is required once for every integer index j with 0≤j<q, and no index outside this range enters the chain.",
+      "scope_and_credit": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1 (21 November 2016). Section 3, p. 5, equation (12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is 1. Gamma positivity keeps the denominator away from zero.",
+      "clause": "gamma_product",
+      "conclusion": "Lean uses the real Gamma ratio with the same numerator and denominator assignment as equation (10).",
+      "definitions": "c(t) is the product of numerator Gamma values divided by the denominator product. The coefficient of xⁿ in f(t;x) is c(t+n)/n!.",
+      "dependencies": "kkGammaRatio, Real.Gamma and equation (10).",
+      "hypotheses": "Every Gamma argument used is positive from the positivity of parameter entries, μ≥1 and the nonnegative shifts and Taylor indices.",
+      "nonvacuity": "For a=(1) and q=0, the ratio at t=1 is Γ(2)=1.",
+      "quantifiers": "The ratio is evaluated at each base shift and each nonnegative Taylor index occurring in the Cauchy coefficient.",
+      "scope_and_credit": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1 (21 November 2016). Section 3, p. 5, equation (10).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The m=0 term uses 0!=1. Finite coefficients exist in the p>q+1 range even when the series diverges at every nonzero x.",
+      "clause": "finite_cauchy_coefficient",
+      "conclusion": "The sign applies to the coefficient of xᵐ in the displayed order of subtraction.",
+      "definitions": "The two products in equation (9) have the same factorial denominator termwise. Taking their difference gives kkTuranCoeff.",
+      "dependencies": "Equations (9)–(10), kkGammaRatio and Finset.range (m+1).",
+      "hypotheses": "In the sum k≤m, so the natural difference m−k and both factorials implement the Cauchy coefficient.",
+      "nonvacuity": "At m=0, Lean reduces the coefficient to the difference of the two products of Gamma ratios with exactly the four displayed base shifts.",
+      "quantifiers": "For each natural m, the finite sum runs over all natural k from 0 through m.",
+      "scope_and_credit": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1 (21 November 2016). Section 3, p. 5, equations (9)–(10).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either zero shift gives equality, and μ=1 is included.",
+      "clause": "real_shifts_and_sign",
+      "conclusion": "For the (12) branch, the target is δₘ≤0 universally, equivalent by the symmetry to the same coefficient sign over all nonnegative real shift pairs.",
+      "definitions": "Swapping α and β preserves each coefficient by k↦m−k in the first Cauchy product. The second product depends only on α+β.",
+      "dependencies": "Conjecture 1, the symmetry discussion immediately before it, Theorem 3 paragraph 2, and kkTuranCoeff.",
+      "hypotheses": "Theorem 3 uses a positive integer α and α≤β+1. Conjecture 1 asks for nonnegative real shifts at μ≥1. Every unrestricted pair can be ordered with its smaller shift first, satisfying the retained bound.",
+      "nonvacuity": "The pair α=β=1/2 and μ=1 satisfies the conjectural hypotheses and lies outside the integer-α theorem.",
+      "quantifiers": "Every real μ≥1 and every pair of nonnegative real shifts in the printed bound, followed by every natural m.",
+      "scope_and_credit": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1 (21 November 2016). Section 3, pp. 5–6, Theorem 3 and Conjecture 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a71d0daaf187102bd48c9ea135f61b6a31a6f7df163f468eacc01a04d52afe46",
+  "repository": "lean4human/L4H-20261208-100544-247C-KalmykovKarpConjecture1NonpositiveCoefficients",
+  "reviewer_operation": "site-review-_D_qDLLzLXXHNCRmgc_MZWMFlm8Bs2uNWE94MfdDVPM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchors cover parameter dimensions and positivity, the complete ratio chain, the Gamma series coefficients, the full finite Cauchy difference and every shift and coefficient quantifier in this clause. The smaller shift can always come first, preserving the original universal shift scope. The integer-shift theorem supplies a subcase of the registered conjectural extension. The checked same-paper sibling targets and fixed TrureTuring declarations have distinct hypotheses or conclusions and leave the full real-shift coefficient assertion unresolved in these sources.",
+  "source_digest": "2f111d5883022aa1b49ab4cd6ab13761fbc09cce7180f75dbbcafaa96b6f63c7",
+  "target_id": "proposition"
+}
