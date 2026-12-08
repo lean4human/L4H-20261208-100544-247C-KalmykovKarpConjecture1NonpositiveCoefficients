@@ -24,6 +24,30 @@
           "value": "本题检验广义超几何函数参数同时平移时，逐系数对数凸性不等式能否从整数位移推广至实数位移。有限系数形式也涵盖级数在非零点发散的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero shift gives equality, m=0 has a single term, and q=0 has an empty ratio chain. For p=q=0 both products equal 1 and every coefficient is zero.",
+        "correspondence": {
+          "conclusion": "Every finite coefficient δₘ is at most zero, including the constant term.",
+          "correspondence": "The frozen manuscript, bilingual request and Target.lean agree on the dimension order, ratio chain, Cauchy sum, shift quantification and sign. The target compiled independently at the pinned Lean and Mathlib versions.",
+          "definitions": "kkGammaRatio is the equation (10) product ratio, kkTuranCoeff the degree-m Cauchy coefficient of equation (9), and kkCond12 the consecutive comparisons of equation (12).",
+          "hypotheses": "Natural dimensions q≤p, positive real vector entries and (12), with real μ≥1 and α,β≥0. The written bound α≤β+1 preserves the universal scope by swapping shifts.",
+          "reviewer": "site-review-_D_qDLLzLXXHNCRmgc_MZWMFlm8Bs2uNWE94MfdDVPM",
+          "scope": "This is Conjecture 1's nonpositive-coefficient clause. Its sibling function clause has a summability domain. The positive-coefficient clause uses (13), the reverse dimension order and the opposite conclusion.",
+          "source_statement": "Section 3, Conjecture 1 p. 6, applied to the coefficient conclusion in Theorem 3 paragraph 2 p. 5. Equations (9), (10), and (12) give the objects and hypotheses."
+        },
+        "dependencies": "Section 3, Lemma 3, Theorem 3 and Conjecture 1. Target imports Mathlib Gamma.Basic and MvPolynomial.Symmetric.Defs. The separately compiled TrureTuring Result.result proves ¬Defs.claim under (13).",
+        "domains": "Finite vectors over ℝ with positive entries and shifts over ℝ. The coefficient index is natural and requires no analytic convergence.",
+        "evidence": {
+          "audit_sha256": "d0d8a5127a10c11920b5bd32d84a1b0477224ad4d6e4ccf781c3f718badcd17e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a71d0daaf187102bd48c9ea135f61b6a31a6f7df163f468eacc01a04d52afe46"
+        },
+        "nonvacuity": "For p=q=1, a=(1), b=(2) satisfies (12), including with μ=1 and α=β=1/2 as an admissible pair beyond the integer theorem. The parameter comparison was checked in Lean against the frozen target.",
+        "preparer": "site-publication-9b43dff624c10e1be9d0e18bb09883b26e0f0b8f",
+        "reviewer": "site-review-_D_qDLLzLXXHNCRmgc_MZWMFlm8Bs2uNWE94MfdDVPM",
+        "source_sha256": "2f111d5883022aa1b49ab4cd6ab13761fbc09cce7180f75dbbcafaa96b6f63c7",
+        "target_digest": "ee55562ce44a4278f0bf4a2494cb1041fcc60278225024303ff5e6b4cee62ef2"
+      },
       "source": {
         "authors": [
           "S. I. Kalmykov",
@@ -35,7 +59,7 @@
         "revision": "9b43dff624c10e1be9d0e18bb09883b26e0f0b8f",
         "sha256": "2f111d5883022aa1b49ab4cd6ab13761fbc09cce7180f75dbbcafaa96b6f63c7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ee55562ce44a4278f0bf4a2494cb1041fcc60278225024303ff5e6b4cee62ef2"
     }
   }
