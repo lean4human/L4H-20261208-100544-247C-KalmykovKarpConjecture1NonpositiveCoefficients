@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100544-247C-KalmykovKarpConjecture1NonpositiveCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p,q$ be nonnegative integers with $p\\ge q$, and let $\\mathbf a=(a_1,\\ldots,a_p)$ and $\\mathbf b=(b_1,\\ldots,b_q)$ be positive real parameter vectors. Write $e_r$ for the elementary symmetric polynomial of degree $r$ in the entries of a vector, with $e_0=1$. Assume the consecutive inequalities of equation (12):\n\n$$\\frac{e_{p-j}(\\mathbf a)}{e_{q-j}(\\mathbf b)}\\le\\frac{e_{p-j-1}(\\mathbf a)}{e_{q-j-1}(\\mathbf b)}\\qquad(0\\le j<q).$$\n\nDefine the Gamma product ratio and the formal series from equation (10) by\n\n$$c(t)=\\frac{\\prod_{i=1}^{p}\\Gamma(a_i+t)}{\\prod_{j=1}^{q}\\Gamma(b_j+t)},\\qquad f(t;x)=\\sum_{n=0}^{\\infty}c(t+n)\\frac{x^n}{n!}.$$\n\nFor real shifts $\\mu,\\alpha,\\beta$ the generalized Turánian of equation (9) is\n\n$$\\Delta_f(\\alpha,\\beta;x)=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)=\\sum_{m=0}^{\\infty}\\delta_m x^m.$$\n\nIn particular its finite coefficient is\n\n$$\\delta_m=\\sum_{k=0}^{m}\\frac{c(\\mu+\\alpha+k)c(\\mu+\\beta+m-k)-c(\\mu+k)c(\\mu+\\alpha+\\beta+m-k)}{k!(m-k)!}.$$\n\nThe nonpositive coefficient assertion of Conjecture 1 asks whether, for every real $\\mu\\ge1$, $\\alpha,\\beta\\ge0$ with $\\alpha\\le\\beta+1$, one has\n\n$$\\delta_m\\le0\\qquad(m=0,1,2,\\ldots).$$",
+          "title": "Kalmykov–Karp Conjecture 1 on nonpositive Turánian coefficients (p ≥ q)",
+          "value": "The question tests whether the coefficientwise log-convexity inequality for simultaneous hypergeometric parameter shifts extends from integer to real shifts. Its finite coefficient formulation also covers generalized hypergeometric series outside their analytic convergence regime."
+        },
+        "zh": {
+          "statement": "设 $p,q$ 为非负整数且 $p\\ge q$，$\\mathbf a=(a_1,\\ldots,a_p)$、$\\mathbf b=(b_1,\\ldots,b_q)$ 为各分量均为正实数的参数向量。记 $e_r$ 为向量各分量的 $r$ 次初等对称多项式，约定 $e_0=1$。假设式 (12) 中的相邻比值不等式成立，即\n\n$$\\frac{e_{p-j}(\\mathbf a)}{e_{q-j}(\\mathbf b)}\\le\\frac{e_{p-j-1}(\\mathbf a)}{e_{q-j-1}(\\mathbf b)}\\qquad(0\\le j<q).$$\n\n按式 (10) 定义 Gamma 函数乘积之比以及形式幂级数\n\n$$c(t)=\\frac{\\prod_{i=1}^{p}\\Gamma(a_i+t)}{\\prod_{j=1}^{q}\\Gamma(b_j+t)},\\qquad f(t;x)=\\sum_{n=0}^{\\infty}c(t+n)\\frac{x^n}{n!}.$$\n\n对实数位移 $\\mu,\\alpha,\\beta$，式 (9) 的广义 Turánian 为\n\n$$\\Delta_f(\\alpha,\\beta;x)=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)=\\sum_{m=0}^{\\infty}\\delta_m x^m.$$\n\n其各次项的有限系数为\n\n$$\\delta_m=\\sum_{k=0}^{m}\\frac{c(\\mu+\\alpha+k)c(\\mu+\\beta+m-k)-c(\\mu+k)c(\\mu+\\alpha+\\beta+m-k)}{k!(m-k)!}.$$\n\n猜想 1 的非正系数子断言问，对任意实数 $\\mu\\ge1$ 和 $\\alpha,\\beta\\ge0$ 且 $\\alpha\\le\\beta+1$，是否都有\n\n$$\\delta_m\\le0\\qquad(m=0,1,2,\\ldots).$$",
+          "title": "Kalmykov–Karp 猜想 1：广义 Turánian 的非正系数（p ≥ q）",
+          "value": "本题检验广义超几何函数参数同时平移时，逐系数对数凸性不等式能否从整数位移推广至实数位移。有限系数形式也涵盖级数在非零点发散的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Kalmykov",
+          "D. B. Karp"
+        ],
+        "locator": "arXiv:1611.06724v1, §3, Conjecture 1 (p. 6), Theorem 3, second paragraph (p. 5), equations (9), (10), and (12) (p. 5).",
+        "path": "README.md",
+        "prior_credit": "Kalmykov and Karp prove the coefficient inequality for positive integer shifts with α ≤ β + 1 in Theorem 3 and conjecture its extension in Conjecture 1. Their Lemma 3 supplies the monotone rational-function criterion (12). TrureTuring's fixed Result.result addresses coefficient nonnegativity under (13), with p ≤ q. A complete answer for the stated (12) branch has not been identified in the checked sources.",
+        "revision": "9b43dff624c10e1be9d0e18bb09883b26e0f0b8f",
+        "sha256": "2f111d5883022aa1b49ab4cd6ab13761fbc09cce7180f75dbbcafaa96b6f63c7"
+      },
+      "state": "preparing",
+      "target_digest": "ee55562ce44a4278f0bf4a2494cb1041fcc60278225024303ff5e6b4cee62ef2"
+    }
+  }
 }
